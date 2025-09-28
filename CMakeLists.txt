@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Set the project name and version
-project(PaymentSystem VERSION 1.0 LANGUAGES CXX)
+project(CppDesignPatterns VERSION 1.0 LANGUAGES CXX)
 
 # Specify the C++ standard
 set(CMAKE_CXX_STANDARD 17)
@@ -27,40 +27,49 @@ set(STRATEGY_PATTERN_HEADERS
     StartegyPattern/CryptoPayment.h
 )
 
-# Create a library for the payment strategies (reusable)
-add_library(PaymentStrategies STATIC
-    StartegyPattern/CreditCardPayment.cpp
-    StartegyPattern/PayPalPayment.cpp
-    StartegyPattern/CryptoPayment.cpp
+# Define source files for Observer Pattern
+set(OBSERVER_PATTERN_SOURCES
+    ObserverPattern/main.cpp
+    ObserverPattern/Observables/NikeStocks.cpp
+    ObserverPattern/Observers/Ambani.cpp
+    ObserverPattern/Observers/Tata.cpp
 )
 
-target_include_directories(PaymentStrategies PUBLIC StartegyPattern)
+set(OBSERVER_PATTERN_HEADERS
+    ObserverPattern/Observables/StocksInterface.h
+    ObserverPattern/Observables/NikeStocks.h
+    ObserverPattern/Observers/InvestorsInterface.h
+    ObserverPattern/Observers/Ambani.h
+    ObserverPattern/Observers/Tata.h
+)
 
-# Add the main executable
-add_executable(PaymentMain StartegyPattern/PaymentMain.cpp)
+# Add Strategy Pattern executable
+add_executable(StrategyPattern ${STRATEGY_PATTERN_SOURCES})
 
-# Link the library to the executable
-target_link_libraries(PaymentMain PRIVATE PaymentStrategies)
+# Include directories for Strategy Pattern
+target_include_directories(StrategyPattern PRIVATE StartegyPattern)
 
-# Include directories for headers
-target_include_directories(PaymentMain PRIVATE StartegyPattern)
+# Add Observer Pattern executable
+add_executable(ObserverPattern ${OBSERVER_PATTERN_SOURCES})
 
-# Set output directory for the executable
-set_target_properties(PaymentMain PROPERTIES
+# Include directories for Observer Pattern
+target_include_directories(ObserverPattern PRIVATE 
+    ObserverPattern/Observables
+    ObserverPattern/Observers
+)
+
+# Set output directory for executables
+set_target_properties(StrategyPattern ObserverPattern PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
-)
-
-set_target_properties(PaymentStrategies PROPERTIES
-    ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib
 )
 
 # Add compiler-specific options
 if(MSVC)
-    target_compile_options(PaymentMain PRIVATE /W4)
-    target_compile_options(PaymentStrategies PRIVATE /W4)
+    target_compile_options(StrategyPattern PRIVATE /W4)
+    target_compile_options(ObserverPattern PRIVATE /W4)
 else()
-    target_compile_options(PaymentMain PRIVATE -Wall -Wextra -Wpedantic)
-    target_compile_options(PaymentStrategies PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(StrategyPattern PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(ObserverPattern PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
 # Optional: Enable testing

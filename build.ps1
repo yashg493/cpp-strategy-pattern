@@ -9,7 +9,7 @@ param(
     [switch]$Verbose
 )
 
-Write-Host "Building PaymentSystem..." -ForegroundColor Green
+Write-Host "Building C++ Design Patterns..." -ForegroundColor Green
 
 # Clean build directory if requested
 if ($Clean -and (Test-Path "build")) {
@@ -56,7 +56,9 @@ try {
     }
 
     Write-Host "Build completed successfully!" -ForegroundColor Green
-    Write-Host "Executable location: build/bin/PaymentMain.exe" -ForegroundColor White
+    Write-Host "Executables location:" -ForegroundColor White
+    Write-Host "  - Strategy Pattern: build/bin/StrategyPattern.exe" -ForegroundColor Cyan
+    Write-Host "  - Observer Pattern: build/bin/ObserverPattern.exe" -ForegroundColor Cyan
     
 } catch {
     Write-Host "Build failed: $_" -ForegroundColor Red

@@ -1,16 +1,25 @@
-# Payment System - Strategy Pattern Example
+# C++ Design Patterns - LLD Examples
 
-This project demonstrates the Strategy Pattern implementation in C++ using different payment methods.
+This project demonstrates multiple design patterns implementation in C++ with practical examples.
 
 ## Project Structure
 
 ```
-├── StartegyPattern/
+├── StartegyPattern/             # Strategy Pattern Implementation
 │   ├── PaymentInterface.h       # Abstract payment interface
 │   ├── CreditCardPayment.h/.cpp # Credit card payment implementation
 │   ├── PayPalPayment.h/.cpp     # PayPal payment implementation
 │   ├── CryptoPayment.h/.cpp     # Crypto payment implementation
 │   └── PaymentMain.cpp          # Main application
+├── ObserverPattern/             # Observer Pattern Implementation
+│   ├── Observables/
+│   │   ├── StocksInterface.h    # Abstract subject interface
+│   │   └── NikeStocks.h/.cpp    # Concrete subject (Nike stocks)
+│   ├── Observers/
+│   │   ├── InvestorsInterface.h # Abstract observer interface
+│   │   ├── Ambani.h/.cpp        # Concrete observer (Ambani)
+│   │   └── Tata.h/.cpp          # Concrete observer (Tata)
+│   └── main.cpp                 # Main application
 ├── CMakeLists.txt              # CMake configuration
 ├── build.ps1                   # PowerShell build script
 └── README.md                   # This file
@@ -29,8 +38,9 @@ cmake ..
 # Build the project
 cmake --build .
 
-# Run the executable
-./bin/PaymentMain.exe
+# Run the executables
+./bin/StrategyPattern.exe   # Strategy Pattern demo
+./bin/ObserverPattern.exe   # Observer Pattern demo
 ```
 
 ### Option 2: Using the PowerShell build script
@@ -58,16 +68,20 @@ cmake --build .
 g++ "StartegyPattern/PaymentMain.cpp" "StartegyPattern/CreditCardPayment.cpp" "StartegyPattern/PayPalPayment.cpp" "StartegyPattern/CryptoPayment.cpp" -o PaymentMain
 ```
 
-## Running the Application
+## Running the Applications
 
-After building, the executable will be located at:
-- **CMake build**: `build/bin/PaymentMain.exe`
-- **Direct g++ build**: `PaymentMain.exe`
+After building, the executables will be located at:
+- **CMake build**: `build/bin/StrategyPattern.exe` and `build/bin/ObserverPattern.exe`
+- **Direct g++ build**: `StrategyPattern.exe` and `ObserverPattern.exe`
 
-The application will prompt you to choose a payment method:
+### Strategy Pattern Demo
+The Strategy Pattern application will prompt you to choose a payment method:
 1. Credit Card
 2. PayPal  
 3. Crypto Payment
+
+### Observer Pattern Demo
+The Observer Pattern application demonstrates stock price notifications to different investors (Ambani, Tata) with automatic add/remove functionality.
 
 ## CMake Features
 
@@ -80,16 +94,30 @@ The CMakeLists.txt includes several advanced features:
 - **Testing Support**: Optional test building (use `-DBUILD_TESTS=ON`)
 - **Cross-platform**: Works on Windows, Linux, and macOS
 
-## Design Pattern: Strategy
+## Design Patterns Implemented
 
-This project implements the Strategy Pattern where:
+### 1. Strategy Pattern
+Implemented in the `StartegyPattern/` directory:
 - **Strategy Interface**: `PaymentInterface` defines the contract
 - **Concrete Strategies**: `CreditCardPayment`, `PayPalPayment`, `CryptoPayment`
 - **Context**: `PaymentMethod` class uses the strategies
 - **Client**: `main()` function selects and uses strategies
 
-The pattern allows for:
+**Benefits**:
 - Easy addition of new payment methods
 - Runtime selection of payment strategies
 - Clean separation of concerns
 - Testable code architecture
+
+### 2. Observer Pattern
+Implemented in the `ObserverPattern/` directory:
+- **Subject Interface**: `StocksInterface` defines the observable contract
+- **Concrete Subject**: `NikeStocks` maintains observer list and notifies changes
+- **Observer Interface**: `InvestorsInterface` defines the observer contract
+- **Concrete Observers**: `Ambani`, `Tata` react to stock price changes
+
+**Benefits**:
+- Loose coupling between subject and observers
+- Dynamic subscription/unsubscription
+- Broadcast communication
+- Support for multiple observers
